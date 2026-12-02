@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { api } from '../api.js';
 import { dayNumber, longDate, monthShort, timeLabel } from '../dates.js';
-
+import { DemoNotice } from '../components/DemoNotice.jsx';
 export default function Appointments() {
   const location = useLocation();
   const [scope, setScope] = useState('upcoming');
@@ -56,6 +56,8 @@ export default function Appointments() {
           Prendre un rendez-vous
         </Link>
       </header>
+
+      <DemoNotice />
 
       {flash && (
         <p className="flash" role="status">

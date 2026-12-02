@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { dayKey, dayParts, longDate, timeLabel } from '../dates.js';
+import { DemoNotice } from '../components/DemoNotice.jsx';
 
 export default function Book() {
   const { practitionerId } = useParams();
@@ -56,7 +57,7 @@ export default function Book() {
       if (err.status === 409) {
         // Le créneau a été pris entre-temps : on rafraîchit la liste
         setSelected(null);
-        await loadSlots().catch(() => {});
+        await loadSlots().catch(() => { });
       }
       setSubmitting(false);
     }
@@ -90,6 +91,8 @@ export default function Book() {
           {practitioner.establishment_name}, {practitioner.city}.
         </p>
       </header>
+
+      <DemoNotice />
 
       <div className="book-layout">
         <section className="panel" aria-label="Choix du créneau">
