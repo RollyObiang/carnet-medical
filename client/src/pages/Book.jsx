@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { dayKey, dayParts, longDate, timeLabel } from '../dates.js';
-import { DemoNotice } from '../components/DemoNotice.jsx';
+import DemoNotice from '../components/DemoNotice.jsx';
 
 export default function Book() {
   const { practitionerId } = useParams();
