@@ -1,5 +1,6 @@
 import 'dotenv/config';
 import express from 'express';
+import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import multer from 'multer';
 import { pool } from './db.js';
@@ -14,6 +15,24 @@ import directoryRoutes from './routes/directory.js';
 import appointmentRoutes from './routes/appointments.js';
 
 const app = express();
+
+// Indispensable sur Vercel (reverse proxy) pour rate-limit et cookies
+app.set('trust proxy', 1);
+
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://localhost:3000',
+  'https://carnet-medical.vercel.app',
+  process.env.FRONTEND_URL,
+].filter(Boolean);
+
+app.use(
+  cors({
+    origin: allowedOrigins,
+    credentials: true,
+  })
+);
+
 app.use(express.json());
 app.use(cookieParser());
 
@@ -33,7 +52,6 @@ app.use('/api/documents', requireAuth, documentRoutes);
 app.use('/api/emergency', requireAuth, emergencyRoutes);
 app.use('/api/directory', requireAuth, directoryRoutes);
 app.use('/api/appointments', requireAuth, appointmentRoutes);
-
 
 // Route publique : limitée à 60 requêtes / 15 min par adresse IP, contre le balayage de jetons
 const publicLimiter = rateLimit({
@@ -60,7 +78,12 @@ app.use((err, req, res, next) => {
   res.status(500).json({ error: 'Erreur interne du serveur' });
 });
 
-const port = process.env.PORT || 4000;
-app.listen(port, () => {
-  console.log(`Serveur démarré sur http://localhost:${port}`);
-});
+// En développement local uniquement : Vercel gère l'écoute HTTP en production
+if (!process.env.VERCEL) {
+  const port = process.env.PORT || 4000;
+  app.listen(port, () => {
+    console.log(`Serveur démarré sur http://localhost:${port}`);
+  });
+}
+
+export default app;
