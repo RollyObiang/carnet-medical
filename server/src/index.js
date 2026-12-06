@@ -22,6 +22,7 @@ app.set('trust proxy', 1);
 const allowedOrigins = [
   'http://localhost:5173',
   'http://localhost:3000',
+  'https://carnet-medical-98rx.vercel.app' ,
   'https://carnet-medical.vercel.app',
   process.env.FRONTEND_URL,
 ].filter(Boolean);

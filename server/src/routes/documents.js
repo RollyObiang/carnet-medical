@@ -11,7 +11,8 @@ const router = Router();
 const fsp = fs.promises;
 
 const here = path.dirname(fileURLToPath(import.meta.url));
-const UPLOAD_DIR = path.join(here, '..', '..', 'uploads');
+// Sur Vercel, seul /tmp est inscriptible (et non persistant : le vrai stockage viendra plus tard)
+const UPLOAD_DIR = process.env.VERCEL ? '/tmp/uploads' : path.join(here, '..', '..', 'uploads');
 fs.mkdirSync(UPLOAD_DIR, { recursive: true });
 
 const ALLOWED = {
