@@ -1532,4 +1532,48 @@ button.slot[aria-pressed='true'] {
 .notice.demo {
   display: block;
   background: #fbefd9;
+
+  /* ---------- Correctifs mobile ---------- */
+html { -webkit-text-size-adjust: 100%; }
+
+/* Un contenu long ne doit jamais élargir la page */
+.shell > *,
+.dash > *,
+.book-layout > *,
+.emergency-layout > *,
+.campaign-slide > *,
+.next-appt > *,
+.doc-row > *,
+.place-row > *,
+.appt-row > *,
+.filters > *,
+.auth > * { min-width: 0; }
+
+.doc-title,
+.doc-meta,
+.place-name,
+.place-lines,
+.next-appt h2,
+.summary-body { overflow-wrap: anywhere; }
+
+img,
+svg { max-width: 100%; }
+
+@media (max-width: 760px) {
+  /* Texte plus grand sur téléphone : 18 px au lieu de 16 px */
+  html { font-size: 112.5%; }
+
+  /* Navigation : deux rangées de trois boutons, tous visibles, faciles à toucher */
+  .nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.25rem; overflow: visible; }
+  .nav a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0.4rem 0.35rem;
+    text-align: center;
+    line-height: 1.2;
+    white-space: normal;
+  }
+}
 }
